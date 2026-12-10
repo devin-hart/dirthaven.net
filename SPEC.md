@@ -92,6 +92,7 @@ draft: false # Set true to exclude from production build
 - [ ] Custom OpenGraph banner (`public/images/og-image.jpg`) for rich link embeds on Discord / Twitter.
 
 ### Phase 3: Content Expansion & Taxonomy
+- [x] First reference post: black metal theory (`/blog/black-metal-theory`).
 - [ ] Full Blog Archive page (`/archive` or `/blog`) with yearly grouping.
 - [ ] Tag index page (`/tags`) listing all active tags with counts.
 - [ ] Search or instant fuzzy filter (compact static client search).
@@ -136,3 +137,6 @@ draft: false # Set true to exclude from production build
 - 2026-10-23 — New logo: illegible vein-web wordmark with mirrored drippy wings, as SVG (~68KB, ~25KB gzipped) — old Gemini logo read as a tree, not a black metal logo.
 - 2026-10-23 — RSS feed removed — no readers; one less thing to maintain.
 - 2026-10-23 — Draft posts no longer get built pages in production — previously `draft: true` posts were still reachable by URL.
+- 2026-12-09 — Black metal theory reference published as a blog post, not a standalone page — fits the content collection; easy to update.
+- 2026-12-09 — Theory post covers black metal only; general metal theory (Phrygian dominant, Hungarian minor, augmented chords, D-beat, etc.) cut — owner preference.
+- 2026-12-10 — `public/ai.md`: project files win conflicts by default, session caps by context instead of call counts, push/branch rule, no-test-suite rule, *Ask first* list — review findings.
