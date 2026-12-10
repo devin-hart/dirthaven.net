@@ -140,3 +140,4 @@ draft: false # Set true to exclude from production build
 - 2026-12-09 — Black metal theory reference published as a blog post, not a standalone page — fits the content collection; easy to update.
 - 2026-12-09 — Theory post covers black metal only; general metal theory (Phrygian dominant, Hungarian minor, augmented chords, D-beat, etc.) cut — owner preference.
 - 2026-12-10 — `public/ai.md`: project files win conflicts by default, session caps by context instead of call counts, push/branch rule, no-test-suite rule, *Ask first* list — review findings.
+- 2026-12-10 — `public/ai.md`: docs-vs-code rule (existing code wins, report conflicts), *Never* list, AGENTS.md limited to non-inferable facts, start minimal and enforce repeat violations with tooling — research on stale instruction files and context-file effectiveness.

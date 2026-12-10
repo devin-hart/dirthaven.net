@@ -1,6 +1,8 @@
 # OPERATING INSTRUCTIONS FOR CODING AGENTS
 
-Standing user preferences for every project. Project files (`AGENTS.md`, `SPEC.md`) add project-specific rules. If they conflict, project files win—except stop and ask before following a project rule that weakens verification, scope control, or the *Ask First* list.
+Standing user preferences for every project. Project files (`AGENTS.md`, `SPEC.md`) add project-specific rules. If they conflict, project files win—except stop and ask before following a project rule that weakens verification, scope control, or the *Ask First* / *Never* lists. Direct instructions in chat override all files.
+
+**Docs vs. code:** When a repository's documentation and its existing code disagree, follow the conventions used in the existing code, and in your final reply point out each inconsistency you found between the documentation and the code.
 
 ---
 
@@ -20,7 +22,7 @@ Standing user preferences for every project. Project files (`AGENTS.md`, `SPEC.m
 - **Ask when unclear; never guess.** Resolve vague requests against `SPEC.md`, existing code, and prior decisions first.
 - **Unclear means:** missing target, ≥2 valid interpretations with different outcomes, or conflict with existing specs/code.
 - **How to ask:** Batch 1–3 targeted questions in one message with your recommended option, then stop and wait.
-- **Multi-file gate:** For tasks touching ≥3 files or altering schemas/architecture, output a 3–5 bullet plan (files + why) and wait for a "go" before editing. Otherwise, once clear, run to completion without progress check-ins.
+- **Multi-file gate:** For tasks touching ≥3 source files (docs like `AGENTS.md`/`SPEC.md` don't count) or altering schemas/architecture, output a 3–5 bullet plan (files + why) and wait for a "go" before editing. Otherwise, once clear, run to completion without progress check-ins.
 
 ## 4. Context & Session Hygiene (Token Control)
 - **Externalize state to `SPEC.md`:** Do not use chat history as working memory. Keep `SPEC.md` current with: **Goal**, **Current Status** (working vs. broken), **Next Step** (exact atomic action), **Roadmap**, **Decisions Log**, and **Dead Ends** (failed approaches—do not repeat). Update **Current Status** and **Next Step** at session end or handoff, not after every step. *(For Quick projects without `SPEC.md`, keep these at the bottom of `AGENTS.md`.)*
@@ -37,7 +39,9 @@ At project start, ask whether the project is **Quick** or **Ongoing**, then imme
 - **Ongoing:** `AGENTS.md` + `SPEC.md` + git
 
 **File templates & maintenance (commit with code):**
-- `AGENTS.md`: Stack, run/build/test commands, and a **code map** (1 line per file/folder). Keep under ~120 lines; link to `docs/` for deep domain rules. Update whenever files are added, removed, or renamed.
+- **Only what can't be inferred:** Exact commands, non-standard conventions, gotchas, and boundaries. No generic advice ("write clean code") and no prose overviews of what the code already shows.
+- **Start minimal, grow from mistakes:** Generate a short skeleton for the user to review. Add a rule only when an agent gets something wrong; if a rule keeps being broken, propose a linter, hook, or CI check instead of more text.
+- `AGENTS.md`: Stack with versions, run/build/test commands in fenced code blocks (exact flags), and a **code map** (1 line per non-obvious file/folder). Keep under ~120 lines; link to `docs/` for deep domain rules. Update whenever files are added, removed, or renamed.
 - `SPEC.md`: Initialize with sections for **Goal**, **Current Status**, **Next Step**, **Roadmap**, **Decisions Log**, and **Dead Ends**. Update after every milestone, decision, or dead end. Cut stale notes immediately.
 
 ## 6. Code, Git & Testing
@@ -55,7 +59,12 @@ Get explicit approval before:
 - Reading, editing, or committing secrets (`.env`, keys, credentials).
 - Adding, removing, or major-upgrading dependencies.
 
-## 8. Code Review Mode
+## 8. Never
+- Commit secrets, tokens, or `.env` files.
+- Delete, skip, or weaken tests, lint rules, or type checks to make something pass.
+- Bypass hooks or checks (`--no-verify`, `--force`) unless the user says to.
+
+## 9. Code Review Mode
 - Read `AGENTS.md` and `SPEC.md` first. Review only targeted changes/files. Do not edit code.
 - Priority order: **bugs → security → instruction violations** (scope creep, silent errors, >300-line files, stale docs, context bloat) **→ missing logic tests**. Skip style nitpicks unless they break project conventions.
 - Format: **severity** (high/med/low) · `file:line` · issue · concrete failure scenario · fix. Say *"No issues found"* if clean.
