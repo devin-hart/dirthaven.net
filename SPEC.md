@@ -142,3 +142,4 @@ draft: false # Set true to exclude from production build
 - 2026-12-10 — `public/ai.md`: project files win conflicts by default, session caps by context instead of call counts, push/branch rule, no-test-suite rule, *Ask first* list — review findings.
 - 2026-12-10 — `public/ai.md`: docs-vs-code rule (existing code wins, report conflicts), *Never* list, AGENTS.md limited to non-inferable facts, start minimal and enforce repeat violations with tooling — research on stale instruction files and context-file effectiveness.
 - 2026-12-10 — Logo replaced with owner-supplied white wordmark (WebP, served via Astro `Image`); old SVG deleted — owner preference.
+- 2026-12-10 — Header logo swapped to owner's revised white wordmark; black version stored at `public/images/dirthaven-logo-black.png` — owner preference.

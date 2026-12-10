@@ -32,6 +32,7 @@ Project size: **Ongoing** → AGENTS.md + SPEC.md + git.
 | `src/components/PostCard.astro` | Post preview card for listings. |
 | `src/styles/global.css` | All site styles and color tokens. |
 | `src/assets/` | Logo (`dirthaven-logo.webp`, white on transparent) and home-page photo (`doll.jpg`). |
+| `public/images/` | Static files served as-is. `dirthaven-logo-black.png`: black-on-transparent logo, kept for use elsewhere (not used on the site). |
 | `vercel.json` | Headers, plain-text type for `/ai`, `ai.dirthaven.net` + legacy `/ai-persona*` redirects. |
 | `SPEC.md` | Mission, design system, roadmap, decisions log. |
 
