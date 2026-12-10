@@ -1,6 +1,6 @@
 ---
 import { Image } from 'astro:assets';
-import dirthavenLogo from '../assets/dirthaven-logo.svg';
+import dirthavenLogo from '../assets/dirthaven-logo.webp';
 import heroImage from '../assets/doll.jpg';
 
 interface Props {
@@ -13,11 +13,12 @@ const { currentPath = '/' } = Astro.props;
 <header class="site-header">
   <h1 class="logo-wrap">
     <a href="/" title="dirthaven.net - Home">
-      <img
-        src={dirthavenLogo.src}
-        width={dirthavenLogo.width}
-        height={dirthavenLogo.height}
+      <Image
+        src={dirthavenLogo}
         alt="dirthaven"
+        widths={[520, 1040]}
+        sizes="(max-width: 520px) 100vw, 520px"
+        loading="eager"
         class="header-logo"
       />
     </a>
@@ -51,7 +52,7 @@ const { currentPath = '/' } = Astro.props;
   .site-header {
     margin-bottom: 1.5rem;
   }
-  .header-logo {
+  .logo-wrap :global(.header-logo) {
     display: block;
     width: 100%;
     height: auto;
