@@ -8,7 +8,6 @@
   --bleed-deep: #2a0b0f;     /* red shadowed toward the strip / page edges */
   --strip: #0e0c0c;          /* washed-out black content strip */
   --strip-edge: #070606;     /* darkest black where strip meets red */
-  --panel: rgba(255, 240, 230, .025);
   --panel-border: rgba(196, 67, 79, .22);
   --rule: rgba(217, 210, 197, .1);
   --fg: #d9d2c5;             /* bone / photocopy white */
@@ -238,14 +237,6 @@ dh-footer {
   display: block;
 }
 
-/* ===== Cards: apps only, until their de-boxing pass ===== */
-.dh-card {
-  background: var(--panel);
-  border: 1px solid var(--panel-border);
-  overflow: hidden;
-  margin-bottom: 1rem;
-}
-
 /* ===== App shell — dirthaven apps (BlastForge, Black Metal Xerox) =====
    Wrap the app in .app. Set --strip-width on :root in the app's own CSS so its content sits
    inside the strip's solid core (~68% of the width).
@@ -295,12 +286,6 @@ dh-footer {
   text-transform: uppercase;
   color: var(--fg-strong);
   margin: 0 0 0.5rem;
-}
-
-/* app panels are padded and never clip (menus open inside them) */
-:where(.app) .dh-card {
-  padding: 0.75rem 1rem;
-  overflow: visible;
 }
 
 :where(.app) button {

@@ -28,7 +28,6 @@ Raw black metal demo-tape: a washed-out black content strip down the middle, mut
 | :--- | :--- | :--- |
 | `--bleed` | `#5e1a22` + black speckle + edge vignette | Muted red outside the strip |
 | `--strip` | `#0e0c0c` + SVG grain | Washed-out black content strip (`--strip-width: 560px`) |
-| `--panel` | `rgba(255,240,230,.025)` | App `.dh-card` fill (apps only, until de-boxed) |
 | `--panel-border` | `rgba(196,67,79,.22)` | Faded red rules and borders |
 | `--fg` / `--fg-strong` | `#d9d2c5` / `#ece6da` | Bone / photocopy-white text |
 | `--muted` | `#8a7f78` | Dates, meta, tags, labels |
