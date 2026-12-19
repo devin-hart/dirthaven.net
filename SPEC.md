@@ -23,7 +23,7 @@
 All UI additions, layouts, and components must adhere to these design tenets:
 
 ### 2.1 Color Palette & Theme Tokens
-Raw black metal demo-tape: a washed-out black content strip down the middle, muted red bleeding out on both sides, photocopy grain. Tokens live in `src/styles/global.css` `:root`.
+Raw black metal demo-tape: a washed-out black content strip down the middle, muted red bleeding out on both sides, photocopy grain. Tokens live in `public/dh.css` `:root` (shared with the apps; see AGENTS.md *Shared styles*).
 | Token | Value | Purpose |
 | :--- | :--- | :--- |
 | `--bleed` | `#5e1a22` + black speckle + edge vignette | Muted red outside the strip |
@@ -143,3 +143,5 @@ draft: false # Set true to exclude from production build
 - 2026-12-10 — `public/ai.md`: docs-vs-code rule (existing code wins, report conflicts), *Never* list, AGENTS.md limited to non-inferable facts, start minimal and enforce repeat violations with tooling — research on stale instruction files and context-file effectiveness.
 - 2026-12-10 — Logo replaced with owner-supplied white wordmark (WebP, served via Astro `Image`); old SVG deleted — owner preference.
 - 2026-12-10 — Header logo swapped to owner's revised white wordmark; black version stored at `public/images/dirthaven-logo-black.png` — owner preference.
+- 2026-12-19 — Shared look split into `public/dh.css`, served at `/dh.css` and linked by BlastForge and Black Metal Xerox; site imports it — the apps' hand-copied tokens had drifted (no fray, speckle or strip-width). Hosted file over a versioned package: one deploy restyles everything; risk is that one bad edit breaks all three.
+- 2026-12-19 — Backdrop band/speckle/fray derived from `--strip-width` (same values at 760px) so apps can widen the strip. Site's 12px compact scale and heading sizes stay site-only for now; unify during the redesign.

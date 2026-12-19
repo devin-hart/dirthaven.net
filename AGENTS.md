@@ -30,14 +30,26 @@ Project size: **Ongoing** → AGENTS.md + SPEC.md + git.
 | `src/components/Header.astro` | Logo + nav. |
 | `src/components/Footer.astro` | Pipe-separated footer links. |
 | `src/components/PostCard.astro` | Post preview card for listings. |
-| `src/styles/global.css` | All site styles and color tokens. |
+| `public/dh.css` | **Shared look for the site and all apps** (tokens, backdrop/strip, links, footer, cards, app shell). Served at `https://dirthaven.net/dh.css`. See *Shared styles*. |
+| `src/styles/global.css` | Site-only styles (typography scale, nav, post list, prose). Imports `public/dh.css` first. |
 | `src/assets/` | Logo (`dirthaven-logo.webp`, white on transparent) and home-page photo (`doll.jpg`). |
 | `public/images/` | Static files served as-is. `dirthaven-logo-black.png`: black-on-transparent logo, kept for use elsewhere (not used on the site). |
 | `vercel.json` | Headers, plain-text type for `/ai`, `ai.dirthaven.net` + legacy `/ai-persona*` redirects. |
 | `SPEC.md` | Mission, design system, roadmap, decisions log. |
 
+## Shared styles (`public/dh.css`)
+One stylesheet styles dirthaven.net, BlastForge (`drums.`) and Black Metal Xerox (`xerox.`). **Edit the look here, never in an app.**
+- **Site:** `src/styles/global.css` does `@import "../../public/dh.css"` (Vite inlines it), then adds site-only rules.
+- **Apps:** each app's `vite.config.ts` injects `<link rel="stylesheet">` to it as the first stylesheet: production URL on build; in dev, `localhost:4321/dh.css` if this site's dev server is running, else production. Override with `DH_CSS=<url>`. To preview a `dh.css` change in an app, run `npm run dev` here and in the app.
+- **Deploy order:** a change goes live in all apps the moment this site deploys. Deploy the site *before* any app change that depends on new `dh.css` rules. Removing or renaming a selector here can break the apps: grep both app repos first.
+- **What belongs here:** anything two or more of the three use. App-only rules stay in the app; site-only rules stay in `global.css`.
+- **App shell section:** `.app`, `.app-header`, `.logo`, `.tagline`, `.section-title`, `.link-btn`, `.pipe`, `.check`, `.error`, input styling. Scoped rules use `:where(.app)` (zero specificity) so an app's own CSS always wins; keep it that way.
+- **Strip width:** backdrop band, speckle and fray all follow `--strip-width` (site 760px). Apps set it on `:root` so content fits the solid core (~68%): Xerox 2200px, BlastForge 2650px.
+- **Footer:** apps use the site markup: `footer.site-footer > ul.footer-links > li`, extra text in `.footer-credit`.
+- `vercel.json` sends `Access-Control-Allow-Origin: *` on everything; Vercel's default `max-age=0, must-revalidate` means apps pick up changes on next load.
+
 ## Styling
-Raw black metal demo-tape (full tokens in SPEC.md §2):
+Raw black metal demo-tape (tokens in `public/dh.css` `:root`; design notes in SPEC.md §2):
 - Washed-out black content strip down the middle; muted red (`#5e1a22`) bleeding out both sides; SVG photocopy grain. No background images.
 - Muted blood-red bracketed links (`[text]`, `#c4434f`), bone text (`#d9d2c5`).
 - Typewriter font (Special Elite) for card headers, post titles, prose `h2`.
