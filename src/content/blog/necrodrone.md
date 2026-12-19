@@ -43,7 +43,7 @@ SOUND has six macro sliders (DARK, MOTION, FILTH, SPACE, ECHO, VOLUME) centred o
 
 ## Looping and guitar
 
-- **Audio input:** plug a guitar in through a USB-C audio interface and it runs through the same effects chain as the drone.
+- **Audio input.** Plug a guitar in through a USB-C audio interface and it runs through the same effects chain as the drone.
 - **The looper** records free-length or 4–60 s loops. Each pass can fade and wear like tape generation loss, and it can play at half speed or reversed. Undo, or save one pass as a WAV.
 - **FREEZE** grabs the current sound and holds it as a granular texture.
 
@@ -59,19 +59,18 @@ The route is phone → USB-C headphone adapter → the recorder's line input. Or
 
 ## Under the hood
 
-- **Engine:** native C++ on Google's Oboe, with a Jetpack Compose UI.
-- **Voices:** 6 drone voices that run until you stop them, plus an 8-voice keys layer. The keys can blend their tone toward the drone's patch.
-- **Oscillators:** two that morph from sine to square, up to 5× unison, a sub, coloured noise, and per-voice analog drift.
-- **Filters:** state-variable LP/BP/HP, a saturating 4-pole ladder, and a vowel formant filter for choirs. Per-voice bit and sample-rate reduction for the cheap-keyboard sound.
-- **Modulation:** 3 LFOs and an 8-slot mod matrix. Sources include the audio-input follower, so a guitar can move the drone.
-- **Effects:** distortion (tube / fuzz / fold) › bitcrush › chorus › tape delay with wow, flutter and runaway feedback › an 8-line FDN reverb with up to about 60 s decay and octave-up shimmer.
-- **MIDI:** USB and Bluetooth. Learn any control. Looper CCs default to something footswitch-friendly. There's a ready layout for the Akai MPK Mini MK3.
-- **Testing:** the engine has no Android dependencies, so it renders offline on a desktop. Every preset gets rendered and level-checked against about −17 dB RMS, so switching presets doesn't jump in volume.
-- **Presets** are small JSON files that list only what differs from the defaults. Add one to the assets folder and it shows up in the app.
+- **Engine.** Native C++ on Google's Oboe, with a Jetpack Compose UI.
+- **Voices.** 6 drone voices that run until you stop them, plus an 8-voice keys layer. The keys can blend their tone toward the drone's patch.
+- **Oscillators.** Two that morph from sine to square, up to 5× unison, a sub, coloured noise, and per-voice analog drift.
+- **Filters.** State-variable LP/BP/HP, a saturating 4-pole ladder, and a vowel formant filter for choirs. Per-voice bit and sample-rate reduction for the cheap-keyboard sound.
+- **Modulation.** 3 LFOs and an 8-slot mod matrix. Sources include the audio-input follower, so a guitar can move the drone.
+- **Effects.** Distortion (tube / fuzz / fold) › bitcrush › chorus › tape delay with wow, flutter and runaway feedback › an 8-line FDN reverb with up to about 60 s decay and octave-up shimmer.
+- **MIDI.** USB and Bluetooth. Learn any control. Looper CCs default to something footswitch-friendly. There's a ready layout for the Akai MPK Mini MK3.
+- **Testing.** The engine has no Android dependencies, so it renders offline on a desktop. Every preset gets rendered and level-checked against about −17 dB RMS, so switching presets doesn't jump in volume.
+- **Presets.** Small JSON files that list only what differs from the defaults. Add one to the assets folder and it shows up in the app.
 
 ## Get it
 
 Android 8.0 or newer. Download the APK from the releases page and open it on the phone. A USB-C audio interface or MIDI controller is optional. MIT licensed.
 
-- [[releases]](https://github.com/devin-hart/necrodrone/releases)
-- [[source on github]](https://github.com/devin-hart/necrodrone)
+[[releases]](https://github.com/devin-hart/necrodrone/releases) · [[source on github]](https://github.com/devin-hart/necrodrone)

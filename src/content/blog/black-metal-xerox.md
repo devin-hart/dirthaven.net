@@ -1,6 +1,6 @@
 ---
 title: "Black Metal Xerox"
-description: "Photocopier threshold art in the browser: turn any image into stark two-tone demo-tape xerox and download it as a PNG."
+description: "A black metal photocopier that runs in the browser: turn any image into stark two-tone xerox art, download it as a PNG."
 pubDate: 2026-12-19
 tags: ["black-metal-xerox", "image", "black-metal", "web"]
 draft: false
@@ -34,16 +34,19 @@ Dark photos usually need a Darkness nudge after picking a preset. A preset is a 
 
 ## Getting it out
 
-**Download PNG** renders the full-size image, not the preview, and saves it as `xerox-<your file name>.png`. The file holds exactly your two colours, no in-between pixels, so it prints clean, screen-prints clean, and drops onto a layout without anti-aliased halos. PNG, JPG and WebP all load, by picker or by dropping the file on the page.
+- **Download PNG.** Renders the full-size image, not the preview, and saves it as `xerox-<your file name>.png`.
+- **Exactly two colours.** No in-between pixels, so it prints clean, screen-prints clean, and drops onto a layout without anti-aliased halos.
+
+PNG, JPG and WebP all load, by picker or by dropping the file on the page.
 
 ## Under the hood
 
-- **TypeScript and Canvas 2D,** built with Vite. No framework and no runtime dependencies.
-- **One fixed pipeline, in order:** brightness → seeded grain → Gaussian blur → hard threshold → two-colour map. It's pure functions over pixel arrays, so it's unit-tested without a browser.
-- **The preview matches the export.** The preview works on a copy at most 1600 px on the long side. The grain is always generated at preview size and scaled up for the export, and the blur radius scales with the image. A 3300×4383 export matched the preview at 99.7% of sampled pixels.
-- **The grain is seeded,** so the same image and settings always give the same speckle. Nothing shimmers while you drag a slider.
-- **Only the needed work reruns.** Grain and blur are cached, so dragging Darkness or changing a colour only redoes the cut, about 7 ms on a 1.6-megapixel image. Grain and bleed changes take about 55 ms. Big blur radii switch from an exact Gaussian to a three-pass box blur that costs the same at any radius.
-- **There used to be a "copy of a copy" slider** that re-photocopied the result up to eight times. It mostly read as extra blur and cost about 85 ms per pass, so it's gone. The presets were retuned to match what it did.
+- **Stack.** TypeScript and Canvas 2D, built with Vite. No framework and no runtime dependencies.
+- **One fixed pipeline.** Brightness → seeded grain → Gaussian blur → hard threshold → two-colour map, always in that order. It's pure functions over pixel arrays, so it's unit-tested without a browser.
+- **Preview matches export.** The preview works on a copy at most 1600 px on the long side. The grain is always generated at preview size and scaled up for the export, and the blur radius scales with the image. A 3300×4383 export matched the preview at 99.7% of sampled pixels.
+- **Seeded grain.** The same image and settings always give the same speckle. Nothing shimmers while you drag a slider.
+- **Cached stages.** Grain and blur are cached, so dragging Darkness or changing a colour only redoes the cut, about 7 ms on a 1.6-megapixel image. Grain and bleed changes take about 55 ms. Big blur radii switch from an exact Gaussian to a three-pass box blur that costs the same at any radius.
+- **No more "copy of a copy."** There used to be a slider that re-photocopied the result up to eight times. It mostly read as extra blur and cost about 85 ms per pass, so it's gone. The presets were retuned to match what it did.
 
 ## Use it
 

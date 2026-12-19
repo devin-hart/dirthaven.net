@@ -33,11 +33,11 @@ Your work autosaves in the browser.
 
 ## Under the hood
 
-- Preact and TypeScript, built with Vite. Audio is plain Web Audio with a lookahead scheduler running off the audio clock.
-- Everything renders through one function that turns the song into timed notes. Playback, MIDI export and the Reaper clip all use it, so what you hear is what you export.
-- 480 PPQ. Every edit is undoable.
-- Humanize is never stored on the notes; it's recomputed on each render. That's why a share link or a project file reproduces the same feel exactly.
-- The samples are DrumGizmo's [[Muldjord Kit]](https://github.com/sfzinstruments/DrumGizmo.MuldjordKit) (CC-BY 4.0), trimmed to 52 Ogg files, about 650 KB. It's the only freely redistributable kit I found with a china.
+- **Stack.** Preact and TypeScript, built with Vite. Audio is plain Web Audio with a lookahead scheduler running off the audio clock.
+- **One render path.** Everything renders through one function that turns the song into timed notes. Playback, MIDI export and the Reaper clip all use it, so what you hear is what you export.
+- **Resolution and undo.** 480 PPQ. Every edit is undoable.
+- **Humanize is computed, not stored.** It's recomputed on every render, never saved on the notes. That's why a share link or a project file reproduces the same feel exactly.
+- **Samples.** DrumGizmo's [[Muldjord Kit]](https://github.com/sfzinstruments/DrumGizmo.MuldjordKit) (CC-BY 4.0), trimmed to 52 Ogg files, about 650 KB. It's the only freely redistributable kit I found with a china.
 
 ## Use it
 
