@@ -19,6 +19,8 @@ Project size: **Ongoing** → AGENTS.md + SPEC.md + git.
 | :--- | :--- |
 | `public/ai.md` | Coding-agent instructions. **Single source** — served raw at `/ai.md` and as plain text at `/ai`. |
 | `src/pages/ai.ts` | Endpoint that serves `public/ai.md` as plain text at `/ai`. |
+| `src/data/footer.ts` | **Footer links + credit for the site and all apps.** Edit footer content here only. |
+| `src/pages/dh.js.ts` | Generates `/dh.js` (the `<dh-footer>` element for apps) from `src/data/footer.ts`. |
 | `src/pages/index.astro` | Home: lists published posts. |
 | `src/pages/about.astro` | About page. |
 | `src/pages/blog/[...slug].astro` | Individual post route. |
@@ -37,15 +39,16 @@ Project size: **Ongoing** → AGENTS.md + SPEC.md + git.
 | `vercel.json` | Headers, plain-text type for `/ai`, `ai.dirthaven.net` + legacy `/ai-persona*` redirects. |
 | `SPEC.md` | Mission, design system, roadmap, decisions log. |
 
-## Shared styles (`public/dh.css`)
-One stylesheet styles dirthaven.net, BlastForge (`drums.`) and Black Metal Xerox (`xerox.`). **Edit the look here, never in an app.**
+## Shared styles and templates (`dh.css`, `dh.js`)
+This site is the source of truth for the look *and* shared markup of dirthaven.net, BlastForge (`drums.`) and Black Metal Xerox (`xerox.`). **Edit them here, never in an app.**
+- **Styles:** `public/dh.css`. **Templates:** `src/pages/dh.js.ts` → `/dh.js` (custom elements), fed by data files like `src/data/footer.ts` that the site's own components also use. New shared markup (e.g. a header) follows the same pattern: data file → Astro component for the site + custom element in `dh.js` for apps.
 - **Site:** `src/styles/global.css` does `@import "../../public/dh.css"` (Vite inlines it), then adds site-only rules.
-- **Apps:** each app's `vite.config.ts` injects `<link rel="stylesheet">` to it as the first stylesheet: production URL on build; in dev, `localhost:4321/dh.css` if this site's dev server is running, else production. Override with `DH_CSS=<url>`. To preview a `dh.css` change in an app, run `npm run dev` here and in the app.
-- **Deploy order:** a change goes live in all apps the moment this site deploys. Deploy the site *before* any app change that depends on new `dh.css` rules. Removing or renaming a selector here can break the apps: grep both app repos first.
+- **Apps:** each app's `vite.config.ts` (`dirthaven` plugin) injects `dh.css` as the first stylesheet and `dh.js` as a deferred script. Origin: production (`https://www.dirthaven.net`) on build; in dev, `http://localhost:4321` if this site's dev server is running, else production. Override with `DH_ORIGIN=<origin>`. To preview a change in an app, run `npm run dev` here and in the app.
+- **Deploy order:** a change goes live in all apps the moment this site deploys. Deploy the site *before* any app change that depends on new `dh.css` rules or `dh.js` elements. Removing or renaming a selector or element here can break the apps: grep both app repos first.
 - **What belongs here:** anything two or more of the three use. App-only rules stay in the app; site-only rules stay in `global.css`.
 - **App shell section:** `.app`, `.app-header`, `.logo`, `.tagline`, `.section-title`, `.link-btn`, `.pipe`, `.check`, `.error`, input styling. Scoped rules use `:where(.app)` (zero specificity) so an app's own CSS always wins; keep it that way.
 - **Strip width:** backdrop band, speckle and fray all follow `--strip-width` (site 760px). Apps set it on `:root` so content fits the solid core (~68%): Xerox 2200px, BlastForge 2650px.
-- **Footer:** apps use the site markup: `footer.site-footer > ul.footer-links > li`, extra text in `.footer-credit`.
+- **Footer:** links and credit live in `src/data/footer.ts`; the site renders them in `Footer.astro`, apps through `<dh-footer>` (hrefs made absolute). Apps put their own line in `<dh-footer><div class="footer-credit">…</div></dh-footer>`. The element adds the link row before its children and the © row after them, and never moves the children (Preact owns them in BlastForge). Footer text is pinned to 12px in `dh.css`.
 - `vercel.json` sends `Access-Control-Allow-Origin: *` on everything; Vercel's default `max-age=0, must-revalidate` means apps pick up changes on next load.
 
 ## Styling

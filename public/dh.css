@@ -171,6 +171,18 @@ a:hover {
   font-size: 11px;
 }
 
+/* footer text is pinned to the site's 12px compact scale, which isn't otherwise shared */
+.site-footer a,
+.site-footer span,
+.site-footer .footer-credit {
+  font-size: 12px;
+}
+
+/* apps render the footer with <dh-footer> from /dh.js (it gets class site-footer itself) */
+dh-footer {
+  display: block;
+}
+
 /* ===== Cards & Panels — flat, xeroxed, no glass ===== */
 .dh-card {
   background: var(--panel);
@@ -263,6 +275,7 @@ a.dh-chip:hover {
   flex-direction: column;
 }
 
+.app > dh-footer,
 .app > .site-footer {
   margin-top: auto;
 }

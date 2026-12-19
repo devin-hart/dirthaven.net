@@ -1,15 +1,19 @@
 ---
+import { FOOTER_CREDIT, FOOTER_LINKS } from '../data/footer';
 const currentYear = new Date().getFullYear();
 ---
 
 <footer class="site-footer">
   <ul class="footer-links">
-    <li><a href="/">[home]</a></li>
-    <li><a href="/about">[about]</a></li>
-    <li><a href="mailto:devin@dirthaven.net">[contact]</a></li>
-    <li><a href="https://github.com/devin-hart" target="_blank" rel="noopener noreferrer">[github]</a></li>
+    {FOOTER_LINKS.map((l) => (
+      <li>
+        {l.external
+          ? <a href={l.href} target="_blank" rel="noopener noreferrer">[{l.label}]</a>
+          : <a href={l.href}>[{l.label}]</a>}
+      </li>
+    ))}
   </ul>
   <div class="footer-credit">
-    <span>dirthaven.net &copy; {currentYear}</span>
+    <span>{FOOTER_CREDIT} {currentYear}</span>
   </div>
 </footer>
