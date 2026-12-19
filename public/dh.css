@@ -20,6 +20,28 @@
   --type: "Courier New", Courier, monospace;  /* titles: system typewriter mono, no web font */
   --mono: Consolas, Monaco, monospace;
 
+  /* Type scale: the only font sizes allowed on the site and in the apps. */
+  --fs-2xs: 10px;
+  --fs-xs: 11px;
+  --fs-sm: 12px;
+  --fs-md: 13px;
+  --fs-lg: 15px;
+  --fs-xl: 18px;
+  --fs-2xl: 24px;
+  --fs-3xl: 34px;
+
+  /* Roles: what rules use. Site values here; apps raise body/control on their :root. */
+  --fs-micro: var(--fs-2xs);      /* chips, M/S, lane values */
+  --fs-meta: var(--fs-xs);        /* dates, counts, indexes, hints */
+  --fs-label: var(--fs-sm);       /* uppercase muted labels */
+  --fs-body: var(--fs-sm);        /* running text, inputs (apps: md) */
+  --fs-control: var(--fs-sm);     /* [bracketed] buttons (apps: lg) */
+  --fs-control-sm: var(--fs-sm);  /* secondary button groups, presets (apps: md) */
+  --fs-title: var(--fs-lg);       /* card heads, section titles */
+  --fs-heading: var(--fs-xl);     /* article h2, modal titles, [ play ] */
+  --fs-display: var(--fs-2xl);    /* h1, empty/drop states */
+  --fs-logo: var(--fs-3xl);       /* app wordmark */
+
   /* photocopy grain (SVG turbulence, no image request) */
   --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1.6 -.55'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
   /* ragged, dithered edge mask for the strip */
@@ -168,14 +190,14 @@ a:hover {
 .footer-credit {
   margin-top: 8px;
   color: var(--muted);
-  font-size: 11px;
+  font-size: var(--fs-meta);
 }
 
 /* footer text is pinned to the site's 12px compact scale, which isn't otherwise shared */
 .site-footer a,
 .site-footer span,
 .site-footer .footer-credit {
-  font-size: 12px;
+  font-size: var(--fs-sm);
 }
 
 /* apps render the footer with <dh-footer> from /dh.js (it gets class site-footer itself) */
@@ -203,7 +225,7 @@ dh-footer {
 .dh-card-head strong {
   font-family: var(--type);
   font-weight: normal;
-  font-size: 15px;
+  font-size: var(--fs-title);
   line-height: 1.2;
   color: var(--link);
   letter-spacing: 0.5px;
@@ -212,7 +234,7 @@ dh-footer {
 
 .dh-card-head small {
   color: var(--muted);
-  font-size: 11px;
+  font-size: var(--fs-meta);
   text-transform: lowercase;
 }
 
@@ -228,7 +250,7 @@ dh-footer {
 
 /* ===== Chips & Badges ===== */
 .dh-chip {
-  font-size: 10px;
+  font-size: var(--fs-micro);
   border: 1px solid var(--panel-border);
   padding: 2px 6px;
   background: transparent;
@@ -268,6 +290,7 @@ a.dh-chip:hover {
 .app {
   position: relative;
   z-index: 1;
+  font-size: var(--fs-body);
   margin: 0 auto;
   min-height: 100vh;
   padding: 1.5rem 1.5rem 1rem;
@@ -287,7 +310,7 @@ a.dh-chip:hover {
 .logo {
   font-family: var(--type);
   font-weight: normal;
-  font-size: 2.2rem;
+  font-size: var(--fs-logo);
   letter-spacing: 0.12em;
   text-transform: uppercase;
   color: var(--fg-strong);
@@ -298,13 +321,13 @@ a.dh-chip:hover {
   margin: 0.1rem 0 0;
   color: var(--muted);
   font-family: var(--type);
-  font-size: 0.9rem;
+  font-size: var(--fs-body);
 }
 
 .section-title {
   font-family: var(--type);
   font-weight: normal;
-  font-size: 1.05rem;
+  font-size: var(--fs-title);
   letter-spacing: 0.1em;
   text-transform: uppercase;
   color: var(--fg-strong);
@@ -336,7 +359,7 @@ a.dh-chip:hover {
   padding: 0.2rem 0;
   font-family: var(--type);
   color: var(--link);
-  font-size: 1.05rem;
+  font-size: var(--fs-control);
 }
 
 .link-btn:hover {
@@ -354,7 +377,7 @@ a.dh-chip:hover {
   border: 1px solid var(--panel-border);
   padding: 0.25rem 0.4rem;
   font-family: var(--mono);
-  font-size: 0.95rem;
+  font-size: var(--fs-body);
 }
 
 :where(.app) input:where([type="text"], [type="number"]):focus,
@@ -375,7 +398,7 @@ a.dh-chip:hover {
 
 .check span {
   color: var(--muted);
-  font-size: 0.85rem;
+  font-size: var(--fs-label);
   text-transform: uppercase;
   letter-spacing: 0.08em;
 }
@@ -391,7 +414,7 @@ a.dh-chip:hover {
   padding: 0.5rem 0.9rem;
   margin-bottom: 1rem;
   font-family: var(--mono);
-  font-size: 0.9rem;
+  font-size: var(--fs-body);
 }
 
 @media (max-width: 760px) {
@@ -400,6 +423,6 @@ a.dh-chip:hover {
   }
 
   .logo {
-    font-size: 1.6rem;
+    font-size: var(--fs-display);
   }
 }

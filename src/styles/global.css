@@ -4,7 +4,7 @@
 /* ===== Site typography (compact scale; apps keep their own for now) ===== */
 h1 {
   margin: 0 0 1rem;
-  font-size: 24px;
+  font-size: var(--fs-display);
 }
 
 h1.logo-wrap {
@@ -18,14 +18,14 @@ h1.logo-wrap img {
 }
 
 h2 {
-  font-size: 18px;
+  font-size: var(--fs-heading);
   margin-top: 1.4rem;
   margin-bottom: 0.6rem;
   letter-spacing: 0.2px;
 }
 
 h3 {
-  font-size: 14px;
+  font-size: var(--fs-md);
   margin-top: 1.1rem;
   margin-bottom: 0.4rem;
 }
@@ -37,7 +37,7 @@ p {
 
 /* Global compact scale preserved from oneclickkill */
 th, td, span, p, a, input, button, time, label {
-  font-size: 12px;
+  font-size: var(--fs-body);
 }
 
 /* ===== Layout ===== */
@@ -100,21 +100,21 @@ th, td, span, p, a, input, button, time, label {
 }
 
 .post-item-title {
-  font-size: 13px;
+  font-size: var(--fs-md);
   font-weight: 600;
 }
 
 .post-item-date {
   color: var(--muted);
   font-variant-numeric: tabular-nums;
-  font-size: 11px;
+  font-size: var(--fs-meta);
   white-space: nowrap;
 }
 
 .post-item-desc {
   margin: 4px 0 6px;
   color: var(--fg);
-  font-size: 12px;
+  font-size: var(--fs-body);
 }
 
 .post-item-tags {
@@ -125,12 +125,12 @@ th, td, span, p, a, input, button, time, label {
 
 /* ===== Prose / Markdown Content ===== */
 .prose {
-  font-size: 13px;
+  font-size: var(--fs-md);
   line-height: 1.65;
 }
 
 .prose p {
-  font-size: 13px;
+  font-size: var(--fs-md);
   margin-bottom: 1rem;
 }
 
@@ -141,7 +141,7 @@ th, td, span, p, a, input, button, time, label {
 .prose h2 {
   font-family: var(--type);
   font-weight: normal;
-  font-size: 18px;
+  font-size: var(--fs-heading);
   line-height: 1.25;
   color: var(--link);
   margin-top: 1.8rem;
@@ -151,7 +151,7 @@ th, td, span, p, a, input, button, time, label {
 }
 
 .prose h3 {
-  font-size: 13px;
+  font-size: var(--fs-md);
   text-transform: uppercase;
   letter-spacing: 1px;
   margin-top: 1.2rem;
@@ -165,7 +165,7 @@ th, td, span, p, a, input, button, time, label {
 }
 
 .prose li {
-  font-size: 12px;
+  font-size: var(--fs-body);
   margin-bottom: 4px;
 }
 
@@ -191,7 +191,7 @@ th, td, span, p, a, input, button, time, label {
 
 .prose code {
   font-family: var(--mono);
-  font-size: 11.5px;
+  font-size: var(--fs-sm);
   background: rgba(255, 240, 230, .05);
   padding: 2px 5px;
   border: 1px solid var(--rule);
@@ -209,14 +209,14 @@ th, td, span, p, a, input, button, time, label {
   background: none;
   padding: 0;
   border: none;
-  font-size: 12px;
+  font-size: var(--fs-sm);
 }
 
 .prose table {
   width: 100%;
   border-collapse: collapse;
   margin: 1rem 0;
-  font-size: 12px;
+  font-size: var(--fs-body);
 }
 
 .prose th, .prose td {
