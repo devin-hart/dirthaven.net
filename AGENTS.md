@@ -30,7 +30,7 @@ Project size: **Ongoing** → AGENTS.md + SPEC.md + git.
 | `src/components/Header.astro` | Logo + nav. |
 | `src/components/Footer.astro` | Pipe-separated footer links. |
 | `src/components/PostCard.astro` | Post preview card for listings. |
-| `public/dh.css` | **Shared look for the site and all apps** (tokens, backdrop/strip, links, footer, cards, app shell). Served at `https://dirthaven.net/dh.css`. See *Shared styles*. |
+| `public/dh.css` | **Shared look for the site and all apps** (tokens, backdrop/strip, links, footer, cards, app shell). Served at `https://www.dirthaven.net/dh.css`. See *Shared styles*. |
 | `src/styles/global.css` | Site-only styles (typography scale, nav, post list, prose). Imports `public/dh.css` first. |
 | `src/assets/` | Logo (`dirthaven-logo.webp`, white on transparent) and home-page photo (`doll.jpg`). |
 | `public/images/` | Static files served as-is. `dirthaven-logo-black.png`: black-on-transparent logo, kept for use elsewhere (not used on the site). |

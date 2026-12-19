@@ -1,5 +1,5 @@
 /* dh.css — shared dirthaven.net look: tokens, backdrop/strip, links, footer, cards, app shell.
-   SINGLE SOURCE: lives in the dirthaven.net repo (public/dh.css), served at https://dirthaven.net/dh.css.
+   SINGLE SOURCE: lives in the dirthaven.net repo (public/dh.css), served at https://www.dirthaven.net/dh.css.
    The site imports it from src/styles/global.css; BlastForge and Black Metal Xerox <link> it.
    A change here restyles all three as soon as the site deploys. */
 /* ===== Theme Tokens — raw demo-tape: washed black strip, muted red bleed ===== */
