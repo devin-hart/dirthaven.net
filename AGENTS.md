@@ -31,7 +31,9 @@ Project size: **Ongoing** → AGENTS.md + SPEC.md + git.
 | `src/layouts/BlogPostLayout.astro` | Post page layout. |
 | `src/components/Header.astro` | Logo + nav. |
 | `src/components/Footer.astro` | Pipe-separated footer links. |
-| `src/components/PostCard.astro` | Post preview card for listings. |
+| `src/components/PostCard.astro` | One index row (date gutter, title, description, tags) for home and tag pages. |
+| `src/components/TagList.astro` | Tags as slash-separated plain links. |
+| `src/utils/date.ts` | `dotDate()`: the site's one date format, `2026.12.09`. |
 | `public/dh.css` | **Shared look for the site and all apps** (tokens, backdrop/strip, links, footer, cards, app shell). Served at `https://www.dirthaven.net/dh.css`. See *Shared styles*. |
 | `src/styles/global.css` | Site-only styles (typography scale, nav, post list, prose). Imports `public/dh.css` first. |
 | `src/assets/` | Logo (`dirthaven-logo.webp`, white on transparent) and home-page photo (`doll.jpg`). |
@@ -48,14 +50,16 @@ This site is the source of truth for the look *and* shared markup of dirthaven.n
 - **What belongs here:** anything two or more of the three use. App-only rules stay in the app; site-only rules stay in `global.css`.
 - **App shell section:** `.app`, `.app-header`, `.logo`, `.tagline`, `.section-title`, `.link-btn`, `.pipe`, `.check`, `.error`, input styling. Scoped rules use `:where(.app)` (zero specificity) so an app's own CSS always wins; keep it that way.
 - **Strip width:** backdrop band, speckle and fray all follow `--strip-width` (site 760px). Apps set it on `:root` so content fits the solid core (~68%): Xerox 2200px, BlastForge 2650px.
-- **Font sizes:** only through tokens in `dh.css` `:root`. Rules use **role** tokens (`--fs-micro` … `--fs-logo`), never raw px/rem or the raw scale (`--fs-2xs` … `--fs-3xl`, 10/11/12/13/15/18/24/34px). Apps raise `--fs-body`, `--fs-control`, `--fs-control-sm` on their `:root` (13/15/13 vs site 12). Check: `grep -rnE "font-size:\s*[0-9]" src public` must return nothing.
+  Apps keep their own width; only the site uses the narrow 520px column. De-boxing an app means the flat look and small type, not the narrow layout.
+- **Font sizes:** only through tokens in `dh.css` `:root`. Rules use **role** tokens (`--fs-micro` … `--fs-logo`), never raw px/rem or the raw scale (`--fs-2xs` … `--fs-3xl`, 10/11/12/13/15/18/24/34px). One tier everywhere: apps use the site values (no overrides). Check: `grep -rnE "font-size:\s*[0-9]" src public` must return nothing.
+- **No boxes:** group by space, alignment and `.dh-label` (tiny uppercase label + hairline). Links and `[buttons]` are bone; red (`--link`) is the accent for hover, current, selected. `.dh-card` survives only for the apps until their de-boxing pass. The sequencer grid is the one thing that keeps cells.
 - **Footer:** links and credit live in `src/data/footer.ts`; the site renders them in `Footer.astro`, apps through `<dh-footer>` (hrefs made absolute). Apps put their own line in `<dh-footer><div class="footer-credit">…</div></dh-footer>`. The element adds the link row before its children and the © row after them, and never moves the children (Preact owns them in BlastForge). Footer text is pinned to 12px in `dh.css`.
 - `vercel.json` sends `Access-Control-Allow-Origin: *` on everything; Vercel's default `max-age=0, must-revalidate` means apps pick up changes on next load.
 
 ## Styling
 Raw black metal demo-tape (tokens in `public/dh.css` `:root`; design notes in SPEC.md §2):
 - Washed-out black content strip down the middle; muted red (`#5e1a22`) bleeding out both sides; SVG photocopy grain. No background images.
-- Muted blood-red bracketed links (`[text]`, `#c4434f`), bone text (`#d9d2c5`).
+- Bone links and `[bracketed]` buttons; muted blood red (`#c4434f`) only on hover/current/selected. Bone text (`#d9d2c5`).
 - System typewriter mono (`--type`: Courier New) for card headers, post titles, prose `h2`. **No web fonts** on the site or apps.
-- Flat `.dh-card` panels with faded red borders; no glass/blur.
+- No boxes on the site: section labels with hairlines, dates hung in a left gutter, one huge title per page.
 - Pipe-separated compact inline navigation and footers.

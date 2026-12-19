@@ -1,7 +1,9 @@
-/* Site-only styles. The shared look (tokens, backdrop, links, footer, cards, buttons) is in public/dh.css. */
+/* Site-only styles. The shared look (tokens, backdrop, links, labels, footer) is in public/dh.css.
+   No boxes: group by space, alignment and the .dh-label hairline. Hierarchy by extreme scale contrast:
+   almost everything 11-13px, one huge thing per page (logo, post title). */
 @import "../../public/dh.css";
 
-/* ===== Site typography (compact scale; apps keep their own for now) ===== */
+/* ===== Typography ===== */
 h1 {
   margin: 0 0 1rem;
   font-size: var(--fs-display);
@@ -21,7 +23,6 @@ h2 {
   font-size: var(--fs-heading);
   margin-top: 1.4rem;
   margin-bottom: 0.6rem;
-  letter-spacing: 0.2px;
 }
 
 h3 {
@@ -35,7 +36,7 @@ p {
   margin-bottom: 0.85rem;
 }
 
-/* Global compact scale preserved from oneclickkill */
+/* compact scale */
 th, td, span, p, a, input, button, time, label {
   font-size: var(--fs-body);
 }
@@ -47,7 +48,7 @@ th, td, span, p, a, input, button, time, label {
   margin: 0 auto;
   max-width: 520px;
   min-height: 100vh;
-  padding: 1rem 1.5rem 3rem;
+  padding: 1rem 1.5rem 1rem;
   display: flex;
   flex-direction: column;
 }
@@ -55,75 +56,110 @@ th, td, span, p, a, input, button, time, label {
 /* ===== Navigation ===== */
 .site-nav {
   display: flex;
-  align-items: center;
   justify-content: flex-end;
-  margin-bottom: 1.25rem;
-  padding-bottom: 0.75rem;
-  border-bottom: 1px solid var(--panel-border);
 }
 
 .site-nav .nav-links {
   display: flex;
-  align-items: center;
   gap: 10px;
   list-style: none;
   margin: 0;
   padding: 0;
 }
 
-.site-nav .nav-links a {
-  color: var(--link);
+/* ===== Index (home, tags): liner notes, date hung in the left gutter ===== */
+.index {
+  list-style: none;
+  margin: 0;
+  padding: 0;
 }
 
-/* Post list item */
-.post-item {
-  display: flex;
-  flex-direction: column;
-  padding: 10px 12px;
-  border-bottom: 1px solid var(--rule);
-  transition: background 0.15s ease;
+.index-row {
+  display: grid;
+  grid-template-columns: 76px 1fr;
+  column-gap: 16px;
+  padding: 0 0 1.4rem;
 }
 
-.post-item:last-child {
-  border-bottom: none;
-}
-
-.post-item:hover {
-  background: rgba(196, 67, 79, .05);
-}
-
-.post-item-header {
-  display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 8px;
-}
-
-.post-item-title {
-  font-size: var(--fs-md);
-  font-weight: 600;
-}
-
-.post-item-date {
-  color: var(--muted);
-  font-variant-numeric: tabular-nums;
+.index-date {
+  padding-top: 2px;
+  font-family: var(--mono);
   font-size: var(--fs-meta);
+  font-variant-numeric: tabular-nums;
+  color: var(--muted);
   white-space: nowrap;
 }
 
-.post-item-desc {
-  margin: 4px 0 6px;
-  color: var(--fg);
-  font-size: var(--fs-body);
+.index-title {
+  display: block;
+  font-family: var(--type);
+  font-size: var(--fs-lg);
+  line-height: 1.2;
+  letter-spacing: 0.02em;
 }
 
-.post-item-tags {
+.index-desc {
+  margin: 0.3rem 0 0.25rem;
+}
+
+/* tags: plain words with slashes, no chips */
+.tag-list {
+  color: var(--muted);
+  font-size: var(--fs-meta);
+}
+
+.tag-list a {
+  color: var(--muted);
+  font-size: var(--fs-meta);
+}
+
+.tag-list a:hover {
+  color: var(--link);
+}
+
+.tag-list .sep {
+  margin: 0 0.35em;
+  opacity: 0.5;
+  font-size: var(--fs-meta);
+}
+
+.index-empty {
+  color: var(--muted);
+}
+
+@media (max-width: 480px) {
+  .index-row {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ===== Page / article title: the one huge thing ===== */
+.page-title {
+  margin: 2rem 0 0.6rem;
+  font-family: var(--type);
+  font-weight: normal;
+  font-size: var(--fs-3xl);
+  line-height: 1.02;
+  letter-spacing: -0.01em;
+  color: var(--fg-strong);
+}
+
+.page-meta {
   display: flex;
-  gap: 6px;
   flex-wrap: wrap;
+  gap: 0 1rem;
+  margin-bottom: 2.25rem;
+  font-family: var(--mono);
+  font-size: var(--fs-meta);
+  color: var(--muted);
 }
 
-/* ===== Prose / Markdown Content ===== */
+.page-meta time {
+  font-size: var(--fs-meta);
+  font-variant-numeric: tabular-nums;
+}
+
+/* ===== Prose / Markdown content ===== */
 .prose {
   font-size: var(--fs-md);
   line-height: 1.65;
@@ -138,30 +174,30 @@ th, td, span, p, a, input, button, time, label {
   color: var(--fg-strong);
 }
 
+/* h2 starts a section: hairline above, small uppercase typewriter */
 .prose h2 {
+  margin: 2.75rem 0 1rem;
+  padding-top: 0.9rem;
+  border-top: 1px solid var(--rule);
   font-family: var(--type);
   font-weight: normal;
-  font-size: var(--fs-heading);
+  font-size: var(--fs-lg);
   line-height: 1.25;
-  color: var(--link);
-  margin-top: 1.8rem;
-  margin-bottom: 0.5rem;
-  border-bottom: 1px solid var(--panel-border);
-  padding-bottom: 4px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
 }
 
 .prose h3 {
-  font-size: var(--fs-md);
+  margin: 1.6rem 0 0.4rem;
+  font-size: var(--fs-meta);
+  letter-spacing: 0.14em;
   text-transform: uppercase;
-  letter-spacing: 1px;
-  margin-top: 1.2rem;
-  margin-bottom: 0.4rem;
+  color: var(--muted);
 }
 
 .prose ul, .prose ol {
-  padding-left: 20px;
-  margin-top: 0;
-  margin-bottom: 1rem;
+  padding-left: 1.1rem;
+  margin: 0 0 1rem;
 }
 
 .prose li {
@@ -170,18 +206,28 @@ th, td, span, p, a, input, button, time, label {
 }
 
 .prose li::marker {
-  color: var(--link);
+  color: var(--muted);
+}
+
+.prose ul > li::marker {
+  content: "– ";
 }
 
 .prose strong {
   color: var(--fg-strong);
 }
 
+/* prose links stay identifiable inside running text */
+.prose p a, .prose li a, .prose td a {
+  text-decoration: underline;
+  text-decoration-color: var(--link);
+  text-underline-offset: 2px;
+}
+
 .prose blockquote {
-  margin: 1rem 0;
-  padding: 8px 14px;
-  border-left: 3px solid var(--link);
-  background: rgba(196, 67, 79, .05);
+  margin: 1.25rem 0;
+  padding: 0 0 0 1rem;
+  border-left: 1px solid var(--link);
   color: var(--fg);
 }
 
@@ -189,60 +235,66 @@ th, td, span, p, a, input, button, time, label {
   margin-bottom: 0;
 }
 
+/* code: just mono, no chips */
 .prose code {
   font-family: var(--mono);
   font-size: var(--fs-sm);
-  background: rgba(255, 240, 230, .05);
-  padding: 2px 5px;
-  border: 1px solid var(--rule);
+  color: var(--fg-strong);
 }
 
 .prose pre {
-  background: #060505 !important;
-  border: 1px solid var(--panel-border);
-  padding: 12px;
+  margin: 1.25rem 0;
+  padding: 0 0 0 1rem;
+  border-left: 1px solid var(--rule);
+  background: none !important;
   overflow-x: auto;
-  margin: 1rem 0;
 }
 
 .prose pre code {
-  background: none;
-  padding: 0;
-  border: none;
   font-size: var(--fs-sm);
+  color: var(--fg);
 }
 
+/* tables: one rule under the header, nothing else */
 .prose table {
   width: 100%;
   border-collapse: collapse;
-  margin: 1rem 0;
+  margin: 1.25rem 0;
   font-size: var(--fs-body);
 }
 
 .prose th, .prose td {
   text-align: left;
-  padding: 5px 8px;
-  border-bottom: 1px solid var(--rule);
+  padding: 6px 14px 6px 0;
   vertical-align: top;
 }
 
 .prose th {
-  color: var(--link);
-  font-weight: 600;
-  border-bottom-color: var(--panel-border);
+  padding-bottom: 6px;
+  border-bottom: 1px solid var(--rule);
+  white-space: nowrap;
+  font-family: var(--type);
+  font-weight: normal;
+  font-size: var(--fs-meta);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.prose tr:first-child td {
+  padding-top: 10px;
 }
 
 .prose img {
   display: block;
   max-width: 100%;
   height: auto;
-  margin: 1rem 0;
-  border: 1px solid var(--panel-border);
+  margin: 1.25rem 0;
   filter: grayscale(.35) contrast(1.1);
 }
 
 .prose hr {
   border: 0;
-  border-top: 1px solid var(--panel-border);
-  margin: 1.5rem 0;
+  border-top: 1px solid var(--rule);
+  margin: 2rem 0;
 }

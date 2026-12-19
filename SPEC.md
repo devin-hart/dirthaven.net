@@ -28,15 +28,15 @@ Raw black metal demo-tape: a washed-out black content strip down the middle, mut
 | :--- | :--- | :--- |
 | `--bleed` | `#5e1a22` + black speckle + edge vignette | Muted red outside the strip |
 | `--strip` | `#0e0c0c` + SVG grain | Washed-out black content strip (`--strip-width: 560px`) |
-| `--panel` | `rgba(255,240,230,.025)` | Flat card fill (no glass/blur) |
+| `--panel` | `rgba(255,240,230,.025)` | App `.dh-card` fill (apps only, until de-boxed) |
 | `--panel-border` | `rgba(196,67,79,.22)` | Faded red rules and borders |
 | `--fg` / `--fg-strong` | `#d9d2c5` / `#ece6da` | Bone / photocopy-white text |
-| `--muted` | `#8a7f78` | Dates, meta, chips |
-| `--link` | `#c4434f` | Muted blood-red links and typewriter headings |
+| `--muted` | `#8a7f78` | Dates, meta, tags, labels |
+| `--link` | `#c4434f` | Muted blood-red accent: hover, current, selected (links themselves are bone) |
 | `--link-hover` | `#ece6da` | Bone with underline |
 
 ### 2.2 Typography & Text Treatment
-- **Font Family**: `Arial, sans-serif` for UI/body; system typewriter mono (`--type`: `"Courier New", Courier, monospace`) for card headers, post titles, and prose `h2`; `Consolas, Monaco, monospace` for code.
+- **Font Family**: `Arial, sans-serif` for UI/body; system typewriter mono (`--type`: `"Courier New", Courier, monospace`) for section labels, post titles, and prose `h2`; `Consolas, Monaco, monospace` for code.
 - **Drop Shadows**: `text-shadow: 1px 1px 2px #000` on all text.
 - **Compact Scale**: Base 12px for body, links, metadata, tables; 13px prose.
 - **Bracket Notation**: Navigation and action links use brackets, e.g., `[home]`, `[about]`, `[github]`, `[<- return home]`.
@@ -44,7 +44,7 @@ Raw black metal demo-tape: a washed-out black content strip down the middle, mut
 ### 2.3 Layout & Structure
 - **Max Width**: Centered narrow column at `520px` (`max-width: 520px; margin: 0 auto;`).
 - **Strip**: Fixed-width black strip (`body::after`) behind the 520px column; red bleed (`body`, `body::before`) fills the rest.
-- **Containers**: Flat `.dh-card` containers with `.dh-card-head` for section headers and `.dh-card-body` for content.
+- **Containers**: none on the site. Group by space and alignment; `.dh-label` (tiny uppercase word + hairline) marks sections.
 - **Footer**: Pipe-separated inline list (`[home] | [about] | [contact] | [github]`).
 
 ---
@@ -115,7 +115,7 @@ draft: false # Set true to exclude from production build
 *This section captures ongoing rules, conventions, and personal preferences specified by the site owner:*
 
 1. **Clarify, Then Execute**: Ask when a request is unclear; once it's clear, run end-to-end without progress check-ins.
-2. **Preserve the Vibe**: Washed black strip, muted red bleed and links, typewriter headings, compact 520px column.
+2. **Preserve the Vibe**: Washed black strip, muted red bleed, bone links with red accents, typewriter headings, no boxes, compact 520px column (site only; apps keep their width).
 3. **Keep Code Lightweight**: Prefer standard HTML/CSS over heavyweight UI component libraries.
 4. **Draft Safety**: Never publish posts with `draft: true` into production listings or pages.
 
@@ -146,5 +146,6 @@ draft: false # Set true to exclude from production build
 - 2026-12-19 — Shared look split into `public/dh.css`, served at `/dh.css` and linked by BlastForge and Black Metal Xerox; site imports it — the apps' hand-copied tokens had drifted (no fray, speckle or strip-width). Hosted file over a versioned package: one deploy restyles everything; risk is that one bad edit breaks all three.
 - 2026-12-19 — Backdrop band/speckle/fray derived from `--strip-width` (same values at 760px) so apps can widen the strip. Site's 12px compact scale and heading sizes stay site-only for now; unify during the redesign.
 - 2026-12-19 — Shared type scale in `dh.css`: 8 sizes (10–34px) behind role tokens; all 80 font sizes across site + apps use roles. Apps get a larger tier for body/controls (13/15px vs 12). Site changes: article h1 26→24, h3 14→13, inline code 11.5→12. BlastForge section titles become 15px titles (were 12.8px labels).
+- 2026-12-19 — De-boxed the site (art-house/brutalist, owner preference): no cards or chips; `.dh-label` hairline section labels; index as liner notes (date gutter); one huge Courier title per page; links bone, red only for hover/current; prose code/tables unboxed; back links dropped (logo links home). Apps' larger type tier dropped: small type everywhere. Apps keep their own width (BlastForge must stay wide).
 - 2026-12-19 — Special Elite (Google Fonts) dropped for system `"Courier New", Courier, monospace` on site and apps; no web fonts anywhere — owner preference, removes the third-party font request.
 - 2026-12-19 — Site is the source of truth for shared markup too: footer links in `src/data/footer.ts`, rendered by `Footer.astro` and served to apps as `<dh-footer>` in generated `/dh.js` — the three footers had drifted. Live script over build-time inlining so a site deploy updates every app, same as `dh.css`.

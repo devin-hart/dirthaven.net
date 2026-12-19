@@ -1,0 +1,15 @@
+---
+/* Tags as plain slash-separated words: black-metal / chords / guitar */
+interface Props {
+  tags: string[];
+}
+const { tags } = Astro.props;
+---
+
+{tags.length > 0 && (
+  <span class="tag-list">
+    {tags.map((tag, i) => (
+      <>{i > 0 && <span class="sep">/</span>}<a href={`/tags/${tag}`}>{tag}</a></>
+    ))}
+  </span>
+)}

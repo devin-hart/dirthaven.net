@@ -14,8 +14,8 @@
   --fg: #d9d2c5;             /* bone / photocopy white */
   --fg-strong: #ece6da;
   --muted: #8a7f78;          /* faded toner grey */
-  --link: #c4434f;           /* muted blood red */
-  --link-hover: #ece6da;     /* bone on hover */
+  --link: #c4434f;           /* muted blood red: the accent. Hover, active, selected, hits. */
+  --link-hover: #ece6da;     /* legacy; apps still use it */
   --strip-width: 760px;     /* solid core ~68% of this, the rest frays. Apps override it. */
   --type: "Courier New", Courier, monospace;  /* titles: system typewriter mono, no web font */
   --mono: Consolas, Monaco, monospace;
@@ -30,13 +30,13 @@
   --fs-2xl: 24px;
   --fs-3xl: 34px;
 
-  /* Roles: what rules use. Site values here; apps raise body/control on their :root. */
+  /* Roles: what rules use. One tier everywhere: small. */
   --fs-micro: var(--fs-2xs);      /* chips, M/S, lane values */
   --fs-meta: var(--fs-xs);        /* dates, counts, indexes, hints */
   --fs-label: var(--fs-sm);       /* uppercase muted labels */
-  --fs-body: var(--fs-sm);        /* running text, inputs (apps: md) */
-  --fs-control: var(--fs-sm);     /* [bracketed] buttons (apps: lg) */
-  --fs-control-sm: var(--fs-sm);  /* secondary button groups, presets (apps: md) */
+  --fs-body: var(--fs-sm);        /* running text, inputs */
+  --fs-control: var(--fs-sm);     /* [bracketed] buttons */
+  --fs-control-sm: var(--fs-sm);  /* secondary button groups, presets */
   --fs-title: var(--fs-lg);       /* card heads, section titles */
   --fs-heading: var(--fs-xl);     /* article h2, modal titles, [ play ] */
   --fs-display: var(--fs-2xl);    /* h1, empty/drop states */
@@ -136,22 +136,57 @@ p, h1, h2, h3, h4, h5, h6, a, span, time {
   text-shadow: 1px 1px 2px #000;
 }
 
-/* ===== Links ===== */
+/* ===== Links =====
+   Bone at rest, red on hover. Red is reserved for meaning (hover, current, selected),
+   so a page of links reads as text, not a wall of red. */
 a {
-  color: var(--link);
+  color: var(--fg-strong);
   text-decoration: none;
 }
 
 a:hover {
-  color: var(--link-hover);
-  text-decoration: underline;
+  color: var(--link);
+}
+
+/* ===== Section label =====
+   The replacement for boxes: a tiny uppercase word with a hairline running to the edge,
+   optional aside (a count) after the rule.
+   <h2 class="dh-label"><span>Entries</span><span class="dh-label-aside">03</span></h2> */
+.dh-label {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 2.5rem 0 1rem;
+  font-family: var(--type);
+  font-weight: normal;
+  font-size: var(--fs-meta);
+  line-height: 1;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.dh-label span {
+  font-size: inherit;
+}
+
+.dh-label::after {
+  content: "";
+  flex: 1;
+  order: 1;
+  border-top: 1px solid var(--rule);
+}
+
+.dh-label .dh-label-aside {
+  order: 2;
+  font-family: var(--mono);
+  letter-spacing: 0;
 }
 
 /* ===== Footer ===== */
 .site-footer {
   margin-top: auto;
-  padding: 14px 0;
-  border-top: 1px solid var(--panel-border);
+  padding: 3rem 0 14px;
 }
 
 .footer-links {
@@ -177,14 +212,12 @@ a:hover {
 }
 
 .footer-links a {
-  color: var(--link);
+  color: var(--muted);
   text-decoration: none;
-  opacity: .9;
 }
 
 .footer-links a:hover {
-  opacity: 1;
-  text-decoration: underline;
+  color: var(--link);
 }
 
 .footer-credit {
@@ -205,82 +238,12 @@ dh-footer {
   display: block;
 }
 
-/* ===== Cards & Panels — flat, xeroxed, no glass ===== */
+/* ===== Cards: apps only, until their de-boxing pass ===== */
 .dh-card {
   background: var(--panel);
   border: 1px solid var(--panel-border);
   overflow: hidden;
   margin-bottom: 1rem;
-}
-
-.dh-card-head {
-  padding: 7px 12px 6px;
-  display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  border-bottom: 1px solid var(--panel-border);
-  background: rgba(196, 67, 79, .06);
-}
-
-.dh-card-head strong {
-  font-family: var(--type);
-  font-weight: normal;
-  font-size: var(--fs-title);
-  line-height: 1.2;
-  color: var(--link);
-  letter-spacing: 0.5px;
-  text-shadow: 1px 1px 2px #000;
-}
-
-.dh-card-head small {
-  color: var(--muted);
-  font-size: var(--fs-meta);
-  text-transform: lowercase;
-}
-
-.dh-card-body {
-  padding: 12px;
-}
-
-.dh-empty {
-  padding: 14px 12px;
-  margin: 0;
-  color: var(--muted);
-}
-
-/* ===== Chips & Badges ===== */
-.dh-chip {
-  font-size: var(--fs-micro);
-  border: 1px solid var(--panel-border);
-  padding: 2px 6px;
-  background: transparent;
-  color: var(--muted);
-  text-decoration: none;
-  display: inline-block;
-  letter-spacing: 0.2px;
-}
-
-a.dh-chip:hover {
-  border-color: var(--link);
-  color: var(--fg-strong);
-  text-decoration: none;
-}
-
-/* ===== Buttons & Inputs ===== */
-.dh-btn {
-  background: transparent;
-  border: 1px solid var(--panel-border);
-  color: var(--fg);
-  padding: 6px 12px;
-  cursor: pointer;
-  text-decoration: none;
-  display: inline-block;
-}
-
-.dh-btn:hover {
-  border-color: var(--link);
-  color: var(--fg-strong);
-  text-decoration: none;
 }
 
 /* ===== App shell — dirthaven apps (BlastForge, Black Metal Xerox) =====
@@ -358,12 +321,12 @@ a.dh-chip:hover {
   border: none;
   padding: 0.2rem 0;
   font-family: var(--type);
-  color: var(--link);
+  color: var(--fg-strong);
   font-size: var(--fs-control);
 }
 
 .link-btn:hover {
-  color: var(--link-hover);
+  color: var(--link);
 }
 
 .pipe {

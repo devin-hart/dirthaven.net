@@ -8,32 +8,20 @@ const posts = (await getCollection('blog', ({ data }) => !data.draft))
 ---
 
 <BaseLayout title="dirthaven.net" description="Music, art, and creative projects from the underground.">
-  <section class="dh-card">
-    <div class="dh-card-head">
-      <strong>Entries</strong>
-      <small>{posts.length} article{posts.length === 1 ? '' : 's'}</small>
-    </div>
-    {posts.length > 0 ? (
-      <div class="posts-list">
-        {posts.map((post) => (
-          <PostCard
-            title={post.data.title}
-            description={post.data.description}
-            pubDate={post.data.pubDate}
-            slug={post.id}
-            tags={post.data.tags}
-          />
-        ))}
-      </div>
-    ) : (
-      <p class="dh-empty">Nothing here yet.</p>
-    )}
-  </section>
+  <h2 class="dh-label"><span>Entries</span><span class="dh-label-aside">{String(posts.length).padStart(2, '0')}</span></h2>
+  {posts.length > 0 ? (
+    <ol class="index">
+      {posts.map((post) => (
+        <PostCard
+          title={post.data.title}
+          description={post.data.description}
+          pubDate={post.data.pubDate}
+          slug={post.id}
+          tags={post.data.tags}
+        />
+      ))}
+    </ol>
+  ) : (
+    <p class="index-empty">Nothing here yet.</p>
+  )}
 </BaseLayout>
-
-<style>
-  .posts-list {
-    display: flex;
-    flex-direction: column;
-  }
-</style>

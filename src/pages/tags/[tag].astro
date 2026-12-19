@@ -23,32 +23,17 @@ const { posts, tag } = Astro.props;
 ---
 
 <BaseLayout title={`Tag: #${tag}`} description={`Articles tagged with #${tag} on dirthaven.net`}>
-  <section class="dh-card">
-    <div class="dh-card-head">
-      <strong>Tag: #{tag}</strong>
-      <small>{posts.length} post{posts.length === 1 ? '' : 's'}</small>
-    </div>
-    <div class="posts-list">
-      {posts.map((post) => (
-        <PostCard
-          title={post.data.title}
-          description={post.data.description}
-          pubDate={post.data.pubDate}
-          slug={post.id}
-          tags={post.data.tags}
-        />
-      ))}
-    </div>
-  </section>
-
-  <p>
-    <a href="/" class="dh-btn">[&larr; return home]</a>
-  </p>
+  <h1 class="page-title">{tag}</h1>
+  <h2 class="dh-label"><span>Tagged</span><span class="dh-label-aside">{String(posts.length).padStart(2, '0')}</span></h2>
+  <ol class="index">
+    {posts.map((post) => (
+      <PostCard
+        title={post.data.title}
+        description={post.data.description}
+        pubDate={post.data.pubDate}
+        slug={post.id}
+        tags={post.data.tags}
+      />
+    ))}
+  </ol>
 </BaseLayout>
-
-<style>
-  .posts-list {
-    display: flex;
-    flex-direction: column;
-  }
-</style>

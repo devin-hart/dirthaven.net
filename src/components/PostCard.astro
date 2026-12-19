@@ -1,4 +1,8 @@
 ---
+/* One row of the index: date hung in the left gutter, then title, description, tags. */
+import TagList from './TagList.astro';
+import { dotDate } from '../utils/date';
+
 interface Props {
   title: string;
   description: string;
@@ -8,32 +12,13 @@ interface Props {
 }
 
 const { title, description, pubDate, slug, tags = [] } = Astro.props;
-
-const formattedDate = pubDate.toLocaleDateString('en-US', {
-  year: 'numeric',
-  month: 'short',
-  day: '2-digit',
-  timeZone: 'UTC',
-});
 ---
 
-<article class="post-item">
-  <div class="post-item-header">
-    <a href={`/blog/${slug}`} class="post-item-title">
-      {title}
-    </a>
-    <time datetime={pubDate.toISOString()} class="post-item-date">
-      {formattedDate}
-    </time>
+<li class="index-row">
+  <time datetime={pubDate.toISOString()} class="index-date">{dotDate(pubDate)}</time>
+  <div>
+    <a href={`/blog/${slug}`} class="index-title">{title}</a>
+    <p class="index-desc">{description}</p>
+    <TagList tags={tags} />
   </div>
-  <p class="post-item-desc">{description}</p>
-  {tags && tags.length > 0 && (
-    <div class="post-item-tags">
-      {tags.map((tag) => (
-        <a href={`/tags/${tag}`} class="dh-chip">
-          #{tag}
-        </a>
-      ))}
-    </div>
-  )}
-</article>
+</li>

@@ -1,5 +1,7 @@
 ---
 import BaseLayout from './BaseLayout.astro';
+import TagList from '../components/TagList.astro';
+import { dotDate } from '../utils/date';
 
 interface Props {
   title: string;
@@ -9,74 +11,21 @@ interface Props {
   tags?: string[];
 }
 
-const { title, description, pubDate, updatedDate, tags = [] } = Astro.props;
-
-const formattedPubDate = pubDate.toLocaleDateString('en-US', {
-  year: 'numeric',
-  month: 'long',
-  day: 'numeric',
-  timeZone: 'UTC',
-});
+const { title, description, pubDate, tags = [] } = Astro.props;
 ---
 
 <BaseLayout title={title} description={description}>
-  <div class="dh-card">
-    <div class="dh-card-head">
-      <a href="/" class="back-link">[&larr; return home]</a>
-      <time datetime={pubDate.toISOString()}>{formattedPubDate}</time>
-    </div>
-
-    <div class="dh-card-body">
-      <article class="prose">
-        <header class="article-header">
-          <h1>{title}</h1>
-          {tags && tags.length > 0 && (
-            <div class="article-tags">
-              {tags.map((tag) => (
-                <a href={`/tags/${tag}`} class="dh-chip">#{tag}</a>
-              ))}
-            </div>
-          )}
-        </header>
-
-        <hr />
-
-        <slot />
-      </article>
-
-      <div class="article-footer">
-        <a href="/" class="back-link">[&larr; back to all posts]</a>
+  <article>
+    <header>
+      <h1 class="page-title">{title}</h1>
+      <div class="page-meta">
+        <time datetime={pubDate.toISOString()}>{dotDate(pubDate)}</time>
+        <TagList tags={tags} />
       </div>
-    </div>
-  </div>
-</BaseLayout>
+    </header>
 
-<style>
-  .back-link {
-    font-size: var(--fs-meta);
-    font-weight: 600;
-  }
-  .article-header {
-    margin-bottom: 1rem;
-  }
-  .article-header h1 {
-    font-family: var(--type);
-    font-weight: normal;
-    font-size: var(--fs-display);
-    line-height: 1.15;
-    color: var(--link);
-    margin-top: 0.25rem;
-    margin-bottom: 0.5rem;
-  }
-  .article-tags {
-    display: flex;
-    gap: 6px;
-    flex-wrap: wrap;
-    margin-top: 6px;
-  }
-  .article-footer {
-    margin-top: 2rem;
-    padding-top: 1rem;
-    border-top: 1px solid var(--panel-border);
-  }
-</style>
+    <div class="prose">
+      <slot />
+    </div>
+  </article>
+</BaseLayout>
