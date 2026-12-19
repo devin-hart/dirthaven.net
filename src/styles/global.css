@@ -56,20 +56,10 @@ th, td, span, p, a, input, button, time, label {
 .site-nav {
   display: flex;
   align-items: center;
-  justify-content: space-between;
+  justify-content: flex-end;
   margin-bottom: 1.25rem;
   padding-bottom: 0.75rem;
   border-bottom: 1px solid var(--panel-border);
-}
-
-.site-nav .nav-brand {
-  font-weight: bold;
-  font-size: 13px;
-  letter-spacing: 0.5px;
-}
-
-.site-nav .nav-brand a {
-  color: var(--fg-strong);
 }
 
 .site-nav .nav-links {

@@ -38,11 +38,7 @@ const { currentPath = '/' } = Astro.props;
   )}
 
   <nav class="site-nav">
-    <div class="nav-brand">
-      <a href="/">dirt[haven]</a>
-    </div>
     <ul class="nav-links">
-      <li><a href="/" class={currentPath === '/' ? 'active' : ''}>[home]</a></li>
       <li><a href="/about" class={currentPath === '/about' ? 'active' : ''}>[about]</a></li>
     </ul>
   </nav>
