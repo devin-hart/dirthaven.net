@@ -7,7 +7,7 @@ const posts = (await getCollection('blog', ({ data }) => !data.draft))
   .sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf());
 ---
 
-<BaseLayout title="dirthaven.net" description="Music, art, and creative projects from the underground.">
+<BaseLayout title="dirthaven.net">
   <h2 class="dh-label"><span>Entries</span><span class="dh-label-aside">{String(posts.length).padStart(2, '0')}</span></h2>
   {posts.length > 0 ? (
     <ol class="index">

@@ -9,12 +9,13 @@ interface Props {
   pubDate: Date;
   updatedDate?: Date;
   tags?: string[];
+  image?: string;
 }
 
-const { title, description, pubDate, tags = [] } = Astro.props;
+const { title, description, pubDate, updatedDate, tags = [], image } = Astro.props;
 ---
 
-<BaseLayout title={title} description={description}>
+<BaseLayout title={title} description={description} image={image} published={pubDate} modified={updatedDate}>
   <article>
     <header>
       <h1 class="page-title">{title}</h1>

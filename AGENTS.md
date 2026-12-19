@@ -9,6 +9,7 @@ Project size: **Ongoing** → AGENTS.md + SPEC.md + git.
 - **Run to completion once clear**: No progress check-ins or "should I proceed?" pauses. Make the edits, run `npm run build`, fix any errors, and report back only when done and verified.
 
 ## Stack & Commands
+- **Canonical host is `www`**: `site` in `astro.config.mjs` is `https://www.dirthaven.net` (the apex redirects there). Never point canonical URLs at the apex.
 - **Stack**: Astro 5 (static output), TypeScript, Markdown content collections. Deployed on Vercel.
 - **Node**: 18.20.8+ (Astro 5 minimum). Dev machine uses nvm-windows.
 - `npm run dev` → `localhost:4321` · `npm run build` → `dist/` · `npm run preview`
@@ -27,7 +28,7 @@ Project size: **Ongoing** → AGENTS.md + SPEC.md + git.
 | `src/pages/tags/[tag].astro` | Posts filtered by tag. |
 | `src/content.config.ts` | Blog frontmatter schema (Zod). |
 | `src/content/blog/` | Blog posts (`.md`/`.mdx`). |
-| `src/layouts/BaseLayout.astro` | Page shell: head, header, footer. |
+| `src/layouts/BaseLayout.astro` | Page shell: head (canonical, Open Graph/Twitter with `image`; posts pass `published`/`modified` → `og:type` article), header, footer. |
 | `src/layouts/BlogPostLayout.astro` | Post page layout. |
 | `src/components/Header.astro` | Logo + nav. |
 | `src/components/Footer.astro` | Pipe-separated footer links. |
@@ -38,6 +39,8 @@ Project size: **Ongoing** → AGENTS.md + SPEC.md + git.
 | `src/styles/global.css` | Site-only styles (typography scale, nav, post list, prose). Imports `public/dh.css` first. |
 | `src/assets/` | Logo (`dirthaven-logo.webp`, white on transparent) and home-page photo (`doll.jpg`). |
 | `public/images/` | Static files served as-is. `dirthaven-logo-black.png`: black-on-transparent logo, kept for use elsewhere (not used on the site). |
+| `public/images/og/` | Social preview cards, 1200×630 JPG: `dirthaven.jpg` (default), `blastforge.jpg`, `xerox.jpg`. Posts pick one with `image:` frontmatter; **the apps' `index.html` link here too**, so don't rename them without updating both app repos. |
+| `src/pages/sitemap.xml.ts` | `/sitemap.xml`: home, about, published posts (with lastmod), tag pages. Linked from `public/robots.txt`. No dependency. |
 | `vercel.json` | Headers, plain-text type for `/ai`, `ai.dirthaven.net` + legacy `/ai-persona*` redirects. |
 | `SPEC.md` | Mission, design system, roadmap, decisions log. |
 

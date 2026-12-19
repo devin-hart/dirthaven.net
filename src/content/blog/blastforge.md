@@ -3,6 +3,7 @@ title: "BlastForge"
 description: "A black metal drum sequencer that runs in the browser: program blasts, hear them on a real kit, export MIDI."
 pubDate: 2026-12-12
 tags: ["blastforge", "drums", "midi", "black-metal", "web"]
+image: "/images/og/blastforge.jpg"
 draft: false
 ---
 

@@ -9,6 +9,8 @@ const blog = defineCollection({
     pubDate: z.coerce.date(),
     updatedDate: z.coerce.date().optional(),
     tags: z.array(z.string()).default([]),
+    /** Social preview image (1200×630, under public/), e.g. /images/og/blastforge.jpg. Default: the site card. */
+    image: z.string().optional(),
     draft: z.boolean().default(false),
   }),
 });

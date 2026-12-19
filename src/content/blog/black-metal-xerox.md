@@ -3,6 +3,7 @@ title: "Black Metal Xerox"
 description: "A black metal photocopier that runs in the browser: turn any image into stark two-tone xerox art, download it as a PNG."
 pubDate: 2026-12-19
 tags: ["black-metal-xerox", "image", "black-metal", "web"]
+image: "/images/og/xerox.jpg"
 draft: false
 ---
 
