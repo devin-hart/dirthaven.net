@@ -17,7 +17,7 @@
   --link: #c4434f;           /* muted blood red */
   --link-hover: #ece6da;     /* bone on hover */
   --strip-width: 760px;     /* solid core ~68% of this, the rest frays. Apps override it. */
-  --type: "Special Elite", "Courier New", Courier, monospace;
+  --type: "Courier New", Courier, monospace;  /* titles: system typewriter mono, no web font */
   --mono: Consolas, Monaco, monospace;
 
   /* photocopy grain (SVG turbulence, no image request) */

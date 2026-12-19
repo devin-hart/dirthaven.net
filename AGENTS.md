@@ -55,6 +55,6 @@ This site is the source of truth for the look *and* shared markup of dirthaven.n
 Raw black metal demo-tape (tokens in `public/dh.css` `:root`; design notes in SPEC.md §2):
 - Washed-out black content strip down the middle; muted red (`#5e1a22`) bleeding out both sides; SVG photocopy grain. No background images.
 - Muted blood-red bracketed links (`[text]`, `#c4434f`), bone text (`#d9d2c5`).
-- Typewriter font (Special Elite) for card headers, post titles, prose `h2`.
+- System typewriter mono (`--type`: Courier New) for card headers, post titles, prose `h2`. **No web fonts** on the site or apps.
 - Flat `.dh-card` panels with faded red borders; no glass/blur.
 - Pipe-separated compact inline navigation and footers.

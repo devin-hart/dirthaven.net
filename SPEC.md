@@ -36,7 +36,7 @@ Raw black metal demo-tape: a washed-out black content strip down the middle, mut
 | `--link-hover` | `#ece6da` | Bone with underline |
 
 ### 2.2 Typography & Text Treatment
-- **Font Family**: `Arial, sans-serif` for UI/body; **Special Elite** (Google Fonts, `--type`, typewriter) for card headers, post titles, and prose `h2`; `Consolas, Monaco, monospace` for code.
+- **Font Family**: `Arial, sans-serif` for UI/body; system typewriter mono (`--type`: `"Courier New", Courier, monospace`) for card headers, post titles, and prose `h2`; `Consolas, Monaco, monospace` for code.
 - **Drop Shadows**: `text-shadow: 1px 1px 2px #000` on all text.
 - **Compact Scale**: Base 12px for body, links, metadata, tables; 13px prose.
 - **Bracket Notation**: Navigation and action links use brackets, e.g., `[home]`, `[about]`, `[github]`, `[<- return home]`.
@@ -145,4 +145,5 @@ draft: false # Set true to exclude from production build
 - 2026-12-10 — Header logo swapped to owner's revised white wordmark; black version stored at `public/images/dirthaven-logo-black.png` — owner preference.
 - 2026-12-19 — Shared look split into `public/dh.css`, served at `/dh.css` and linked by BlastForge and Black Metal Xerox; site imports it — the apps' hand-copied tokens had drifted (no fray, speckle or strip-width). Hosted file over a versioned package: one deploy restyles everything; risk is that one bad edit breaks all three.
 - 2026-12-19 — Backdrop band/speckle/fray derived from `--strip-width` (same values at 760px) so apps can widen the strip. Site's 12px compact scale and heading sizes stay site-only for now; unify during the redesign.
+- 2026-12-19 — Special Elite (Google Fonts) dropped for system `"Courier New", Courier, monospace` on site and apps; no web fonts anywhere — owner preference, removes the third-party font request.
 - 2026-12-19 — Site is the source of truth for shared markup too: footer links in `src/data/footer.ts`, rendered by `Footer.astro` and served to apps as `<dh-footer>` in generated `/dh.js` — the three footers had drifted. Live script over build-time inlining so a site deploy updates every app, same as `dh.css`.
